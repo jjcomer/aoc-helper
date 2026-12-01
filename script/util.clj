@@ -1,8 +1,6 @@
 (ns util
-  (:import [java.time ZonedDateTime ZoneId]
-           [java.time.format DateTimeFormatter])
-  (:require [babashka.cli :as cli]
-            [clojure.string :as str]))
+  (:import [java.time ZonedDateTime ZoneId])
+  (:require [babashka.cli :as cli]))
 
 (def aoc-zone (ZoneId/of "America/New_York"))
 
@@ -44,7 +42,8 @@
 (def general-input-spec
   (gen-spec {:year {:alias :y
                     :coerce :long
-                    :desc "The year this input is associated with. Defaults to current year"}
+                    :desc "The year this input is associated with. Defaults to current year"
+                    :validate #(<= 2015 %)}
              :day {:alias :d
                    :coerce :long
                    :desc "The day this input is associated with. Defaults to the current day"
@@ -54,8 +53,11 @@
              :year (get-current-year)}))
 
 (defmacro time-execution
-  [& body]
-  `(let [s# (new java.io.StringWriter)]
-     (binding [*out* s#]
-       (hash-map :return (time ~@body)
-                 :time   (str/trim (str s#))))))
+  "Evaluates expr, returning {:return <result> :time <elapsed description>}.
+  Output printed by expr is left alone so debug printing works as expected."
+  [expr]
+  `(let [start# (System/nanoTime)
+         ret# ~expr]
+     {:return ret#
+      :time   (format "Elapsed time: %.3f msecs"
+                      (/ (- (System/nanoTime) start#) 1e6))}))

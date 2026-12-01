@@ -21,7 +21,7 @@
          solve {:doc "Executes the solution against the input"
                 :depends [-auth-file -input]
                 :task (aoc/solve-task -input -auth-file *command-line-args*)}
-         test {:doc "Tests the solution agaist a sample"
+         test {:doc "Tests the solution against a sample"
                :task (aoc/run-tests-task *command-line-args*)}
          auth {:doc "Set the auth for the Advent of Code API"
                :depends [-auth-file]

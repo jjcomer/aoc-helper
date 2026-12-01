@@ -6,29 +6,29 @@
             [clojure.string :as str]
             [babashka.cli :as cli]))
 
-(defn solve-task [input-dir auth-file args]
-  (let [{:keys [help year day]} (cli/parse-opts args util/general-input-spec)]
+(defn- run-with-opts
+  "Parses args with spec, printing help when requested, otherwise calls f with the parsed opts"
+  [spec args f]
+  (let [{:keys [help] :as opts} (cli/parse-opts args spec)]
     (if help
-      (println (util/show-help util/general-input-spec))
-      (runner/run-solution auth-file input-dir year day))))
+      (println (util/show-help spec))
+      (f opts))))
+
+(defn solve-task [input-dir auth-file args]
+  (run-with-opts util/general-input-spec args
+                 (fn [{:keys [year day]}] (runner/run-solution auth-file input-dir year day))))
 
 (defn run-tests-task [args]
-   (let [{:keys [help year day]} (cli/parse-opts args util/general-input-spec)]
-    (if help
-      (println (util/show-help util/general-input-spec))
-      (runner/run-tests year day))))
+  (run-with-opts util/general-input-spec args
+                 (fn [{:keys [year day]}] (runner/run-tests year day))))
 
 (defn gen-new-task [solution-template args]
-  (let [{:keys [help year day]} (cli/parse-opts args util/general-input-spec)]
-    (if help
-      (println (util/show-help util/general-input-spec))
-      (generate/generate-solution solution-template year day))))
+  (run-with-opts util/general-input-spec args
+                 (fn [{:keys [year day]}] (generate/generate-solution solution-template year day))))
 
 (defn get-input-task [auth-file input-dir args]
-  (let [{:keys [help year day]} (cli/parse-opts args util/general-input-spec)]
-    (if help
-      (println (util/show-help util/general-input-spec))
-      (api/download-input auth-file input-dir year day))))
+  (run-with-opts util/general-input-spec args
+                 (fn [{:keys [year day]}] (api/download-input auth-file input-dir year day))))
 
 (def store-auth-spec
   (util/gen-spec {:session {:alias :s
@@ -43,7 +43,5 @@
                  {:year (util/get-current-year)}))
 
 (defn store-auth-task [auth-file args]
-  (let [{:keys [help year session]} (cli/parse-opts args store-auth-spec)]
-    (if help
-      (println (util/show-help store-auth-spec))
-      (api/store-auth auth-file year session))))
+  (run-with-opts store-auth-spec args
+                 (fn [{:keys [year session]}] (api/store-auth auth-file year session))))

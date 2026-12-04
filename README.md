@@ -2,7 +2,7 @@
 
 A ready-to-use repo for solving [Advent of Code](https://adventofcode.com) puzzles in Clojure with [babashka](https://babashka.org/).
 
-All the logic lives in the [aoc-clj-elf](https://github.com/jjcomer/aoc-clj-elf) library. This repo is just a starting point: a `bb.edn` that wires up the tasks, a `.gitignore`, and an empty `src/` for your solutions. Upgrading is a one-line version bump in `bb.edn`.
+All the logic lives in the [aoc-clj-elf](https://github.com/jjcomer/aoc-clj-elf) library. This repo is just a starting point: a `bb.edn` with a single `aoc` task, a `.gitignore`, and an empty `src/` for your solutions. Upgrading is a one-line version bump in `bb.edn`.
 
 It will help you:
 
@@ -18,30 +18,40 @@ It will help you:
 3. Store your AoC session cookie (see [how to find it](https://github.com/jjcomer/aoc-clj-elf#authentication)):
 
    ```shell
-   $ bb auth :session <SESSION TOKEN>
+   $ bb aoc auth :session <SESSION TOKEN>
    ```
 
 4. Start solving:
 
    ```shell
-   $ bb new          # creates src/y<YEAR>/d<DAY>.clj for today's puzzle
-   $ bb test         # runs the tests in your solution
-   $ bb solve        # downloads your input if needed, then runs parts 1 and 2
+   $ bb aoc new      # creates src/y<YEAR>/d<DAY>.clj for today's puzzle
+   $ bb aoc test     # runs the tests in your solution
+   $ bb aoc solve    # downloads your input if needed, then runs parts 1 and 2
    ```
 
-Every task takes `:year <YEAR>` and `:day <DAY>`, and defaults to today's puzzle during the event. Run `bb tasks` to see all tasks, or `bb <task> :help` for a task's options.
+Every puzzle command takes `:year <YEAR>` and `:day <DAY>`, and defaults to today's puzzle during the event. Run `bb aoc help` to see all commands, or `bb aoc <command> :help` for a command's options.
+
+Don't want the extra libraries below? You can skip this template entirely and set up any empty folder with:
+
+```shell
+$ bb -Sdeps '{:deps {io.github.jjcomer/aoc-clj-elf {:mvn/version "0.3.0"}}}' -m aoc-clj-elf.core init
+```
 
 See the [aoc-clj-elf README](https://github.com/jjcomer/aoc-clj-elf#readme) for the full docs, including identifying yourself to AoC, fixing SSL errors behind a corporate proxy, and customising the solution template.
 
 ## What's in the box
 
-* `bb.edn`: the tasks, the aoc-clj-elf dependency, and a few libraries that come in handy for AoC ([loom](https://github.com/aysylu/loom) graphs, [priority-map](https://github.com/clojure/data.priority-map), [core.memoize](https://github.com/clojure/core.memoize), [math.numeric-tower](https://github.com/clojure/math.numeric-tower), [ordered](https://github.com/clj-commons/ordered)). Add or remove dependencies in `:deps` as you like.
+* `bb.edn`: the aoc-clj-elf dependency, a single `aoc` task that runs every command, and a few libraries that come in handy for AoC ([loom](https://github.com/aysylu/loom) graphs, [priority-map](https://github.com/clojure/data.priority-map), [core.memoize](https://github.com/clojure/core.memoize), [math.numeric-tower](https://github.com/clojure/math.numeric-tower), [ordered](https://github.com/clj-commons/ordered)). Add or remove dependencies in `:deps` as you like.
 * `.gitignore`: keeps `auth.edn` (your session token) and `input/` (AoC asks that inputs not be shared) out of git.
 * `src/`: your solutions go here.
 
 ## Upgrading
 
-Bump the `io.github.jjcomer/aoc-clj-elf` version in `bb.edn`. Check the [releases](https://github.com/jjcomer/aoc-clj-elf/releases) for what's changed.
+Bump the `io.github.jjcomer/aoc-clj-elf` version in `bb.edn`. New commands come with the library, so the `aoc` task never needs changing. Check the [releases](https://github.com/jjcomer/aoc-clj-elf/releases) for what's changed.
+
+### Coming from the one-task-per-command `bb.edn`
+
+If your `bb.edn` has separate `get`, `new`, `solve`, `test` and `auth` tasks, it keeps working. To switch to the single task, replace your `:tasks` with the `aoc` task from this repo's `bb.edn`, and run commands as `bb aoc solve` instead of `bb solve`.
 
 ### Coming from the old script-based version
 
@@ -54,6 +64,9 @@ Earlier versions of this repo kept the scripts in `script/`. To switch an existi
 Your `auth.edn`, `input/` and solutions keep working as they are.
 
 ## Changelog
+
+### 2026-12-04 (later)
+* Uses [aoc-clj-elf](https://github.com/jjcomer/aoc-clj-elf) 0.3.0: `bb.edn` now has a single `aoc` task, so commands run as `bb aoc solve`, `bb aoc help`, ...
 
 ### 2026-12-04
 * aoc-helper is now a thin template over [aoc-clj-elf](https://github.com/jjcomer/aoc-clj-elf) 0.2.0; the scripts have moved into the library

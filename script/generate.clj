@@ -13,15 +13,10 @@
     (if (fs/exists? full-path)
       (println "Solution for year" year "and day" day "already exists")
       (do
-        (when-not (fs/exists? solution-path)
-          (fs/create-dir solution-path))
-        (-> solution-template
-            slurp
-            (str/replace #"__YEAR__" (str year))
-            (str/replace #"__DAY__" (str day))
-            (#(spit (str full-path) %)))
+        (fs/create-dirs solution-path)
+        (spit (str full-path)
+              (-> (slurp solution-template)
+                  (str/replace #"__YEAR__" (str year))
+                  (str/replace #"__DAY__" (str day))))
         (println "Created template for year" year "and day" day "at" (str full-path))))))
-
-
-
 

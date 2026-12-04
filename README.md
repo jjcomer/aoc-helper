@@ -29,12 +29,14 @@ It will help you:
    $ bb aoc solve    # downloads your input if needed, then runs parts 1 and 2
    ```
 
+   Stuck? Wrap any expression in `dbg` and run `bb aoc solve --debug` to see its value. See [Debugging](https://github.com/jjcomer/aoc-clj-elf#debugging).
+
 Every puzzle command takes `:year <YEAR>` and `:day <DAY>`, and defaults to today's puzzle during the event. Run `bb aoc help` to see all commands, or `bb aoc <command> :help` for a command's options.
 
 Don't want the extra libraries below? You can skip this template entirely and set up any empty folder with:
 
 ```shell
-$ bb -Sdeps '{:deps {io.github.jjcomer/aoc-clj-elf {:mvn/version "0.3.0"}}}' -m aoc-clj-elf.core init
+$ bb -Sdeps '{:deps {io.github.jjcomer/aoc-clj-elf {:mvn/version "0.4.0"}}}' -m aoc-clj-elf.core init
 ```
 
 See the [aoc-clj-elf README](https://github.com/jjcomer/aoc-clj-elf#readme) for the full docs, including identifying yourself to AoC, fixing SSL errors behind a corporate proxy, and customising the solution template.
@@ -64,6 +66,9 @@ Earlier versions of this repo kept the scripts in `script/`. To switch an existi
 Your `auth.edn`, `input/` and solutions keep working as they are.
 
 ## Changelog
+
+### 2026-12-04 (0.4.0)
+* Uses [aoc-clj-elf](https://github.com/jjcomer/aoc-clj-elf) 0.4.0, which adds the `dbg` debug macro (`bb aoc solve --debug`)
 
 ### 2026-12-04 (later)
 * Uses [aoc-clj-elf](https://github.com/jjcomer/aoc-clj-elf) 0.3.0: `bb.edn` now has a single `aoc` task, so commands run as `bb aoc solve`, `bb aoc help`, ...

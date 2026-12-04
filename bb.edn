@@ -1,5 +1,5 @@
 {:paths ["src"]
- :deps {io.github.jjcomer/aoc-clj-elf {:mvn/version "0.3.0"}
+ :deps {io.github.jjcomer/aoc-clj-elf {:mvn/version "0.4.0"}
         ;; Handy libraries for solving puzzles. Remove any you don't want.
         aysylu/loom {:mvn/version "1.0.2"}
         org.clojure/math.numeric-tower {:mvn/version "0.0.5"}
